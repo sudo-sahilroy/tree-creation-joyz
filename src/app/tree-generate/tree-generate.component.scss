@@ -1,0 +1,162 @@
+.tree-container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+  font-family: 'Roboto', sans-serif;
+}
+
+.tree-title {
+  margin: 0 0 20px 0;
+  color: #1976d2;
+  font-weight: 500;
+  font-size: 24px;
+  text-align: center;
+}
+
+.tree-wrapper {
+  position: relative;
+}
+
+.tree-node {
+  position: relative;
+  margin: 4px 0;
+}
+
+.node-content {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  
+  &:hover {
+    background-color: #f5f5f5;
+  }
+}
+
+.node-icon {
+  margin-right: 8px;
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+
+.node-label {
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+.children-container {
+  margin-left: 24px;
+  border-left: 2px solid #e0e0e0;
+  padding-left: 8px;
+  position: relative;
+}
+
+// Level-specific styling
+.level-0 {
+  .node-content {
+    background-color: #e3f2fd;
+    border: 1px solid #2196f3;
+    font-weight: 600;
+    
+    .node-label {
+      color: #1976d2;
+      font-size: 16px;
+    }
+  }
+}
+
+.level-1 {
+  .node-content {
+    background-color: #f3e5f5;
+    border: 1px solid #9c27b0;
+    
+    .node-label {
+      color: #7b1fa2;
+    }
+  }
+}
+
+.level-2 {
+  .node-content {
+    background-color: #e8f5e8;
+    border: 1px solid #4caf50;
+    
+    .node-label {
+      color: #388e3c;
+    }
+  }
+}
+
+.level-3 {
+  .node-content {
+    background-color: #fff3e0;
+    border: 1px solid #ff9800;
+    
+    .node-label {
+      color: #f57c00;
+    }
+  }
+}
+
+.level-4, .level-5, .level-6 {
+  .node-content {
+    background-color: #fce4ec;
+    border: 1px solid #e91e63;
+    
+    .node-label {
+      color: #c2185b;
+    }
+  }
+}
+
+// Connection lines
+.children-container::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: -4px;
+  width: 16px;
+  height: 1px;
+  background-color: #e0e0e0;
+}
+
+// Animation for expand/collapse
+.children-container {
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Material Design shadows
+.tree-container.mat-elevation-z2 {
+  box-shadow: 0 2px 4px -1px rgba(0,0,0,.2), 
+              0 4px 5px 0 rgba(0,0,0,.14), 
+              0 1px 10px 0 rgba(0,0,0,.12);
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .tree-container {
+    margin: 10px;
+    padding: 16px;
+  }
+  
+  .children-container {
+    margin-left: 16px;
+  }
+}
